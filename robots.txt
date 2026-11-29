@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rachaconta.javaijafoi.dev/sitemap.xml

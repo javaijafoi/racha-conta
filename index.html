@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Racha Conta: divida a conta e gere o QR Pix de cada um</title>
+<meta name="description" content="Racha Conta divide a conta do restaurante ou da viagem por igual, por item consumido ou por peso, com gorjeta de 10%, mostra quem deve a quem e gera o QR Pix copia e cola para cada pagamento. Grátis, roda no navegador.">
+<link rel="canonical" href="https://rachaconta.javaijafoi.dev/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Peter (@javaijafoi)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Racha Conta">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Racha Conta: divida a conta e gere o QR Pix de cada um">
+<meta property="og:description" content="Divida por igual, por item ou por peso, com gorjeta, veja quem deve a quem e gere o QR Pix de cada pagamento. Grátis, no navegador.">
+<meta property="og:url" content="https://rachaconta.javaijafoi.dev/">
+<meta property="og:image" content="https://rachaconta.javaijafoi.dev/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Racha.p8: divisor de contas com QR Pix em estilo Pico">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Racha Conta: divida a conta e gere o QR Pix de cada um">
+<meta name="twitter:description" content="Divida por igual, por item ou por peso, com gorjeta, veja quem deve a quem e gere o QR Pix de cada pagamento. Grátis, no navegador.">
+<meta name="twitter:image" content="https://rachaconta.javaijafoi.dev/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://rachaconta.javaijafoi.dev/#app","name":"Racha Conta","alternateName":"Racha.p8","url":"https://rachaconta.javaijafoi.dev/","description":"Divide a conta por igual, por item consumido ou por peso, com gorjeta de 10%, mostra quem deve a quem e gera o QR Pix copia e cola para cada pagamento. Roda no navegador.","applicationCategory":"FinanceApplication","operatingSystem":"Qualquer navegador moderno","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"author":{"@type":"Person","name":"Peter","url":"https://javaijafoi.dev","sameAs":["https://github.com/javaijafoi"]},"codeRepository":"https://github.com/javaijafoi/racha-conta","image":"https://rachaconta.javaijafoi.dev/og.png","featureList":["Divisão igual, por item consumido ou por peso","Gorjeta de 0% a 15% ou personalizada","Quem pagou quanto e quem deve a quem com poucas transferências","QR Pix e Pix copia e cola (BR Code com CRC16) para cada pagamento","Resumo para copiar ou compartilhar no WhatsApp","Funciona no celular, sem cadastro e sem servidor"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como dividir a conta do restaurante quando cada um comeu uma coisa?","acceptedAnswer":{"@type":"Answer","text":"Use o modo Por item: cadastre cada item com o valor e marque quem consumiu. Itens divididos entre vários (como uma pizza) saem em partes iguais, e a gorjeta é aplicada sobre o que cada um consumiu."}},{"@type":"Question","name":"O Racha Conta processa o pagamento?","acceptedAnswer":{"@type":"Answer","text":"Não. O app só calcula e gera o QR Pix estático com a chave de quem recebe e o valor. O pagamento é feito no app do seu banco."}},{"@type":"Question","name":"Minha chave Pix fica guardada em algum servidor?","acceptedAnswer":{"@type":"Answer","text":"Não. Tudo roda no navegador e os dados ficam só no seu aparelho. O link de compartilhamento não leva as chaves Pix."}},{"@type":"Question","name":"Como o app decide quem paga a quem?","acceptedAnswer":{"@type":"Answer","text":"Ele compara o que cada um consumiu com o que cada um pagou e junta quem deve com quem tem a receber, com o menor número de transferências possível."}}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M4 4h10v10H4zM18 4h10v10H18zM4 18h10v10H4z' fill='none' stroke='%2300e436' stroke-width='3'/%3E%3Cpath d='M20 20h4v4h-4zM26 26h2v2h-2z' fill='%23ffec27'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--navy:#1d2b53;--card:#1d2b53;--deep:#0d1330;--line:#5f574f;--tx:#fff1e8;--mut:#c2c3c7;--ok:#00e436;--warn:#ffec27;--bad:#ff004d;--acc:#29adff;--pink:#ff77a8;--orange:#ffa300;
+--fv:22px;--p-h1:24px;--p-t:16px;--p-b:16px;--p-s:8px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:var(--fv)/1.2 'VT323',monospace;padding:max(16px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom));max-width:620px;margin-inline:auto;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:100% 4px}
+h1{font:var(--p-h1)/1.4 'Press Start 2P',monospace;color:var(--warn);margin:6px 0 4px;text-shadow:3px 3px 0 var(--bad)}
+h2{font:var(--p-t)/1.5 'Press Start 2P',monospace;color:var(--warn);margin:0 0 10px}
+h2 i{font-style:normal;color:var(--pink)}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:3px solid var(--mut);box-shadow:4px 4px 0 var(--bad);padding:14px;margin-bottom:16px}
+.card.ok{border-color:var(--ok);box-shadow:4px 4px 0 var(--ok)}
+.card.pix{border-color:var(--acc);box-shadow:4px 4px 0 var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,input{font-family:'VT323',monospace;font-size:max(var(--fv),16px);border-radius:0;color:var(--tx)}
+input,select{background:var(--deep);border:3px solid var(--line);padding:8px 10px;min-width:0;width:100%}
+input:focus,select:focus{outline:3px solid var(--warn);outline-offset:0}
+input::placeholder{color:#83769c}
+.btn{font:var(--p-b)/1.4 'Press Start 2P',monospace;border:3px solid #000;box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),4px 4px 0 #000;padding:14px 12px;background:var(--acc);color:#000;cursor:pointer;touch-action:manipulation}
+.btn:active{transform:translate(3px,3px);box-shadow:inset -3px -3px 0 rgba(0,0,0,.35)}
+.btn.sec{background:var(--pink)}.btn.go{background:var(--ok)}.btn.warn{background:var(--warn)}.btn.ghost{background:var(--deep);color:var(--tx);border-color:var(--line)}
+.btn.sm{padding:10px 12px;font-size:var(--p-s);min-height:44px}
+.btn.x{padding:8px 10px;min-width:44px;min-height:44px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tabs .btn{padding:12px 4px;font-size:var(--p-s);background:var(--deep);color:var(--mut);border-color:var(--line);min-height:48px}
+.tabs .btn[aria-pressed=true]{background:var(--warn);color:#000;border-color:#000}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--deep);border:2px solid var(--line);padding:4px 4px 4px 10px;min-height:40px}
+.chip button{background:var(--bad);border:0;color:#fff;width:32px;height:32px;padding:0;cursor:pointer;font-size:22px;line-height:1}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.who button{background:var(--deep);border:2px solid var(--line);color:var(--mut);padding:6px 12px;min-height:40px;cursor:pointer}
+.who button[aria-pressed=true]{background:var(--ok);color:#000;border-color:#000}
+.item{border:2px solid var(--line);background:var(--deep);padding:10px;margin-bottom:10px}
+.item .row>input:first-child{flex:2 1 120px}.item .row>input:nth-child(2){flex:1 1 90px}
+.lbl{display:block;color:var(--mut);margin:0 0 4px}
+.fld{margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pr{display:flex;align-items:center;gap:10px;margin-bottom:8px}.pr span{flex:1 1 40%;overflow-wrap:anywhere}.pr input{flex:1 1 50%}
+.tipb{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tipb .btn{padding:10px 2px;font-size:var(--p-s);min-height:44px;background:var(--deep);color:var(--mut);border-color:var(--line)}
+.tipb .btn[aria-pressed=true]{background:var(--warn);color:#000;border-color:#000}
+.hint{color:var(--mut);margin:6px 0 0}
+.msg{border:2px dashed var(--orange);color:var(--orange);padding:8px 10px;margin:10px 0}
+.msg.bad{border-color:var(--bad);color:var(--bad)}.msg.good{border-color:var(--ok);color:var(--ok)}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.total b{font:var(--p-t)/1.5 'Press Start 2P',monospace;color:var(--ok)}
+.sm{color:var(--mut)}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:2px dotted var(--line)}
+.ln:last-child{border-bottom:0}.ln b{color:var(--warn);font-weight:400;white-space:nowrap}
+.per{border:2px solid var(--line);background:var(--deep);padding:10px;margin-bottom:8px}
+.per .t{display:flex;justify-content:space-between;gap:8px}.per .t b{color:var(--warn);font-weight:400;white-space:nowrap}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.tr .rt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.tr .rt b{color:var(--ok);font-weight:400;white-space:nowrap}
+.qrbox{margin-top:12px;text-align:center}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block;margin:0 auto;border:3px solid #000;max-width:100%}
+textarea{width:100%;background:var(--deep);border:3px solid var(--line);color:var(--mut);font:16px/1.3 monospace;padding:8px;resize:none;height:84px;border-radius:0;word-break:break-all}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.acts .btn{flex:1 1 140px}
+details{background:var(--card);border:3px solid var(--mut);box-shadow:4px 4px 0 var(--bad);padding:10px 14px;margin-bottom:16px}
+summary{font:var(--p-s)/1.6 'Press Start 2P',monospace;cursor:pointer;color:var(--warn);min-height:32px}
+details p{color:var(--mut)}details b{color:var(--tx);font-weight:400}
+a{color:var(--acc)}
+footer{color:var(--mut);margin-top:8px}
+[hidden]{display:none!important}
+@media(max-width:380px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>RACHA.P8</h1>
+<p class="sub">Divida a conta, veja quem deve a quem e gere o QR Pix de cada pagamento. Tudo no seu navegador, sem cadastro.</p>
+
+<section class="card" aria-labelledby="h-pessoas">
+  <h2 id="h-pessoas"><i>1</i> QUEM TÁ NA MESA?</h2>
+  <form id="fPessoa" class="row" autocomplete="off">
+    <input id="nome" type="text" placeholder="Nome (ex.: Ana)" maxlength="24" aria-label="Nome da pessoa" enterkeyhint="done" style="flex:1 1 140px;width:auto">
+    <button class="btn go" type="submit" aria-label="Adicionar pessoa">+ ADD</button>
+  </form>
+  <div class="chips" id="chips" aria-live="polite"></div>
+  <div class="row" style="margin-top:12px"><button class="btn sm ghost" id="bEx" type="button">VER EXEMPLO</button><button class="btn sm ghost" id="bLimpa" type="button">LIMPAR TUDO</button></div>
+</section>
+
+<section class="card" aria-labelledby="h-div">
+  <h2 id="h-div"><i>2</i> COMO DIVIDIR?</h2>
+  <div class="tabs" role="group" aria-label="Modo de divisão">
+    <button class="btn" data-mode="igual" type="button">IGUAL</button>
+    <button class="btn" data-mode="item" type="button">POR ITEM</button>
+    <button class="btn" data-mode="peso" type="button">POR PESO</button>
+  </div>
+  <div id="pIgual" hidden>
+    <label class="lbl" for="totalI">Valor da conta (R$)</label>
+    <input id="totalI" inputmode="decimal" placeholder="0,00" autocomplete="off">
+    <p class="hint">Todo mundo paga a mesma parte.</p>
+  </div>
+  <div id="pItem" hidden>
+    <div id="itens"></div>
+    <button class="btn sm" id="bItem" type="button">+ ITEM</button>
+    <p class="hint">Marque quem consumiu cada item. Item com várias pessoas sai em partes iguais.</p>
+  </div>
+  <div id="pPeso" hidden>
+    <label class="lbl" for="totalP">Valor da conta (R$)</label>
+    <input id="totalP" inputmode="decimal" placeholder="0,00" autocomplete="off">
+    <p class="lbl" style="margin-top:12px">Peso de cada um (quem consome o dobro, peso 2; ou use percentuais)</p>
+    <div id="pesos"></div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="h-gor">
+  <h2 id="h-gor"><i>3</i> GORJETA E EXTRAS</h2>
+  <p class="lbl">Gorjeta (sobre o que cada um consumiu)</p>
+  <div class="tipb" id="tipb" role="group" aria-label="Gorjeta"></div>
+  <div class="grid2" style="margin-top:12px">
+    <div><label class="lbl" for="tipC">Outra gorjeta (%)</label><input id="tipC" inputmode="decimal" placeholder="ex.: 7" autocomplete="off"></div>
+    <div><label class="lbl" for="extras">Couvert / taxa (R$)</label><input id="extras" inputmode="decimal" placeholder="0,00" autocomplete="off"></div>
+  </div>
+  <p class="hint">O couvert e a taxa são divididos igualmente entre todos.</p>
+</section>
+
+<section class="card" aria-labelledby="h-pag">
+  <h2 id="h-pag"><i>4</i> QUEM PAGOU?</h2>
+  <p class="hint" style="margin:0 0 10px">Quanto cada um já colocou na conta (no cartão, no dinheiro, no Pix).</p>
+  <div id="pagos"></div>
+  <div class="fld" style="margin-top:6px"><label class="lbl" for="tudo">Atalho: uma pessoa pagou tudo</label><select id="tudo"></select></div>
+</section>
+
+<section aria-labelledby="h-res">
+  <div id="res"></div>
+</section>
+
+<details>
+  <summary>COMO FUNCIONA?</summary>
+  <p><b>Por item:</b> cada item é dividido entre quem consumiu. A gorjeta entra sobre o consumo de cada pessoa.</p>
+  <p><b>Quem deve a quem:</b> o app compara o que cada um consumiu com o que pagou e junta devedores e credores com poucas transferências.</p>
+  <p><b>Pix:</b> o QR é um Pix estático (BR Code com CRC16), com a chave de quem recebe e o valor. Quem paga lê o QR ou usa o copia e cola no app do banco. Confira o nome do recebedor antes de confirmar.</p>
+  <p><b>Privacidade:</b> nada vai para servidor. Os dados e as chaves Pix ficam só neste aparelho. O link de compartilhamento leva os nomes e os valores, mas não as chaves.</p>
+</details>
+
+<section class="sm"><h2 style="font-size:var(--p-s)">SOBRE</h2><p>Racha Conta é um divisor de contas gratuito que roda no navegador. Divide por igual, por item consumido ou por peso, soma gorjeta e couvert, mostra quem deve a quem e gera o QR Pix copia e cola para cada pagamento. Feito por <a href="https://javaijafoi.dev">Peter</a> · <a href="https://github.com/javaijafoi/racha-conta">código</a>.</p></section>
+<footer>Racha Conta não processa pagamentos nem guarda dados.</footer>
+
+<script src="qrcode.js"></script>
+<script src="core.js"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='rc.v1';
+const blank=()=>({v:1,next:1,people:[],mode:'item',total:'',items:[],weights:{},tip:10,extras:'',city:'SAO PAULO'});
+let S=blank();
+let openQR={};
+
+/* ---------- escala inteira (texto nítido em telas com escala fracionária) ---------- */
+function setScale(){
+  const d=window.devicePixelRatio||1,r=document.documentElement.style;
+  const snap8=(css,min)=>Math.max(min||1,Math.round(css*d/8))*8/d;
+  r.setProperty('--fv',(Math.round(22*d)/d)+'px');
+  r.setProperty('--p-h1',snap8(24)+'px');
+  r.setProperty('--p-t',snap8(15)+'px');
+  r.setProperty('--p-b',snap8(14)+'px');
+  r.setProperty('--p-s',snap8(10)+'px');
+}
+setScale();
+window.addEventListener('resize',setScale);
+try{matchMedia('(resolution: '+(window.devicePixelRatio||1)+'dppx)').addEventListener('change',setScale);}catch(e){}
+
+/* ---------- persistência ---------- */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){
+  try{
+    const h=location.hash.match(/^#d=(.+)$/);
+    if(h){const o=JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g,'+').replace(/_/g,'/')))));if(o&&o.people){S=Object.assign(blank(),o);return;}}
+  }catch(e){}
+  try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.people)S=Object.assign(blank(),o);}catch(e){}
+}
+function shareLink(){
+  const c=JSON.parse(JSON.stringify(S));c.people.forEach(p=>{delete p.pix;});
+  const b=btoa(unescape(encodeURIComponent(JSON.stringify(c)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return location.origin+location.pathname+'#d='+b;
+}
+
+/* ---------- estado ---------- */
+const nid=()=>'p'+(S.next++);
+function addPerson(name){
+  name=name.trim();if(!name)return;
+  const prevN=S.people.length;
+  const p={id:nid(),name,paid:'',pix:''};
+  S.items.forEach(it=>{if(it.who.length===prevN)it.who.push(p.id);});
+  S.people.push(p);S.weights[p.id]='1';
+}
+function delPerson(id){
+  S.people=S.people.filter(p=>p.id!==id);
+  S.items.forEach(it=>{it.who=it.who.filter(x=>x!==id);});
+  delete S.weights[id];
+}
+function newItem(){return{name:'',value:'',who:S.people.map(p=>p.id)};}
+
+/* ---------- render: estrutura ---------- */
+function renderPeople(){
+  $('chips').innerHTML=S.people.length?S.people.map(p=>'<span class="chip">'+esc(p.name)+'<button type="button" data-del="'+p.id+'" aria-label="Remover '+esc(p.name)+'">×</button></span>').join(''):'<span class="hint">Adicione as pessoas para começar.</span>';
+}
+function renderMode(){
+  document.querySelectorAll('.tabs [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
+  $('pIgual').hidden=S.mode!=='igual';$('pItem').hidden=S.mode!=='item';$('pPeso').hidden=S.mode!=='peso';
+}
+function renderItems(){
+  if(!S.items.length&&S.people.length)S.items.push(newItem());
+  $('itens').innerHTML=S.items.map((it,i)=>'<div class="item" data-i="'+i+'"><div class="row"><input data-f="name" placeholder="Item (ex.: pizza)" value="'+esc(it.name)+'" aria-label="Nome do item '+(i+1)+'" maxlength="30"><input data-f="value" inputmode="decimal" placeholder="0,00" value="'+esc(it.value)+'" aria-label="Valor do item '+(i+1)+'"><button class="btn x sec" type="button" data-rm="'+i+'" aria-label="Remover item '+(i+1)+'">×</button></div><div class="who">'+S.people.map(p=>'<button type="button" data-w="'+p.id+'" aria-pressed="'+it.who.includes(p.id)+'">'+esc(p.name)+'</button>').join('')+(S.people.length>1?'<button type="button" data-all="1" aria-pressed="false" style="border-style:dashed">todos</button>':'')+'</div></div>').join('')||'<p class="hint">Adicione pessoas primeiro.</p>';
+}
+function renderWeights(){
+  $('pesos').innerHTML=S.people.map(p=>'<div class="pr"><span>'+esc(p.name)+'</span><input data-wt="'+p.id+'" inputmode="decimal" value="'+esc(S.weights[p.id]==null?'1':S.weights[p.id])+'" aria-label="Peso de '+esc(p.name)+'"></div>').join('')||'<p class="hint">Adicione pessoas primeiro.</p>';
+}
+function renderTip(){
+  const opts=[0,5,10,12,15];
+  $('tipb').innerHTML=opts.map(o=>'<button class="btn" type="button" data-tip="'+o+'" aria-pressed="'+(Number(S.tip)===o)+'">'+o+'%</button>').join('');
+  $('tipC').value=opts.includes(Number(S.tip))?'':String(S.tip);
+}
+function renderPaid(){
+  $('pagos').innerHTML=S.people.map(p=>'<div class="pr"><span>'+esc(p.name)+'</span><input data-pg="'+p.id+'" inputmode="decimal" placeholder="0,00" value="'+esc(p.paid)+'" aria-label="Quanto '+esc(p.name)+' pagou"></div>').join('')||'<p class="hint">Adicione pessoas primeiro.</p>';
+  $('tudo').innerHTML='<option value="">— escolher —</option>'+S.people.map(p=>'<option value="'+p.id+'">'+esc(p.name)+' pagou tudo</option>').join('');
+}
+function renderAll(){
+  renderPeople();renderMode();renderItems();renderWeights();renderTip();renderPaid();
+  $('totalI').value=S.total;$('totalP').value=S.total;$('extras').value=S.extras;
+  renderResult();
+}
+
+/* ---------- resultado ---------- */
+function calc(){const r=RC.compute(S);return{r,tr:RC.settle(r.rows)};}
+function renderResult(){
+  const el=$('res');
+  if(S.people.length<1){el.innerHTML='<div class="card"><h2 id="h-res"><i>5</i> RESULTADO</h2><p class="hint">Adicione as pessoas e os valores. O resultado aparece aqui.</p></div>';return;}
+  const {r,tr}=calc();
+  const nm={};r.rows.forEach(x=>{nm[x.id]=x;});
+  const paidSum=r.rows.reduce((a,x)=>a+x.paid,0);
+  let h='<div class="card ok"><h2 id="h-res"><i>5</i> RESULTADO</h2>';
+  h+='<div class="total"><span class="sm">Total da mesa</span><b>'+RC.fmt(r.total)+'</b></div>';
+  h+='<div class="ln"><span>Consumo</span><b>'+RC.fmt(r.base)+'</b></div>';
+  if(r.tip)h+='<div class="ln"><span>Gorjeta ('+esc(String(S.tip))+'%)</span><b>'+RC.fmt(r.tip)+'</b></div>';
+  if(r.extras)h+='<div class="ln"><span>Couvert / taxa</span><b>'+RC.fmt(r.extras)+'</b></div>';
+  if(r.orphan)h+='<div class="msg">Tem item sem ninguém marcado: dividi entre todos. Marque quem consumiu.</div>';
+  if(r.total===0)h+='<div class="msg">Informe o valor da conta para ver as partes.</div>';
+  h+='</div>';
+  if(r.total>0){
+    h+='<div class="card"><h2>QUANTO CADA UM</h2>';
+    r.rows.forEach(x=>{
+      const parts=[RC.fmt(x.base)];if(x.tip)parts.push('+ '+RC.fmt(x.tip)+' gorjeta');if(x.extra)parts.push('+ '+RC.fmt(x.extra)+' taxa');
+      let st='';
+      if(paidSum===r.total){st=x.balance>0?'<span class="pos">recebe '+RC.fmt(x.balance)+'</span>':x.balance<0?'<span class="neg">deve '+RC.fmt(-x.balance)+'</span>':'<span class="sm">quite</span>';}
+      h+='<div class="per"><div class="t"><span>'+esc(x.name)+'</span><b>'+RC.fmt(x.owed)+'</b></div><div class="sm">'+parts.join(' ')+(x.paid?' · pagou '+RC.fmt(x.paid):'')+(st?' · ':'')+st+'</div></div>';
+    });
+    h+='</div>';
+    if(paidSum===0){h+='<div class="msg">Falta dizer quem pagou a conta (passo 4) para eu mostrar quem deve a quem.</div>';}
+    else if(paidSum!==r.total){const d=r.total-paidSum;h+='<div class="msg bad">'+(d>0?'Faltam '+RC.fmt(d)+' para fechar a conta: quem pagou isso?':'Os pagamentos passam '+RC.fmt(-d)+' do total. Confira os valores.')+'</div>';}
+    else if(!tr.length){h+='<div class="card ok"><h2>TUDO CERTO</h2><p style="margin:0">Cada um pagou a sua parte. Ninguém deve nada.</p></div>';}
+    else{
+      h+='<div class="card pix"><h2><i>6</i> QUEM PAGA A QUEM</h2>';
+      tr.forEach((t,i)=>{
+        const to=S.people.find(p=>p.id===t.to);
+        const k=t.from+'>'+t.to;
+        h+='<div class="tr per" data-k="'+k+'" data-i="'+i+'"><div class="rt"><span>'+esc(nm[t.from].name)+' → '+esc(nm[t.to].name)+'</span><b>'+RC.fmt(t.amount)+'</b></div>';
+        h+='<div class="fld" style="margin:10px 0 0"><label class="lbl" for="pk'+i+'">Chave Pix de '+esc(nm[t.to].name)+' (CPF, celular, e-mail ou aleatória)</label><input id="pk'+i+'" data-pix="'+t.to+'" value="'+esc(to.pix||'')+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="chave Pix de quem recebe"><div class="hint" data-hint></div></div>';
+        h+='<div class="acts"><button class="btn go" type="button" data-qr="'+i+'">'+(openQR[k]?'ATUALIZAR QR':'GERAR QR PIX')+'</button></div><div class="qrbox" data-box></div></div>';
+      });
+      h+='<div class="fld"><label class="lbl" for="city">Cidade do recebedor (aparece no Pix)</label><input id="city" value="'+esc(S.city)+'" maxlength="15" autocomplete="off"></div></div>';
+    }
+    h+='<div class="card"><h2>COMPARTILHAR</h2><div class="acts" style="margin-top:0"><button class="btn" type="button" id="bCopy">COPIAR RESUMO</button><button class="btn sec" type="button" id="bShare">ENVIAR</button><button class="btn warn" type="button" id="bLink">COPIAR LINK</button></div><div class="hint" id="shareMsg" aria-live="polite"></div></div>';
+  }
+  el.innerHTML=h;
+  tr.forEach((t,i)=>{
+    const k=t.from+'>'+t.to;const row=el.querySelector('.tr[data-k="'+k+'"]');
+    if(!row)return;
+    hintFor(row);
+    if(openQR[k])makeQR(row,t,false);
+  });
+}
+function hintFor(row){
+  const inp=row.querySelector('[data-pix]'),hint=row.querySelector('[data-hint]');
+  const nk=RC.normalizeKey(inp.value);
+  hint.textContent=!inp.value.trim()?'':nk.ok?'Chave reconhecida: '+nk.type+'.':'Essa chave não parece válida.';
+  hint.style.color=!inp.value.trim()?'':nk.ok?'var(--ok)':'var(--bad)';
+}
+
+/* ---------- QR ---------- */
+function drawQR(text,maxCss){
+  const q=qrcode(0,'M');q.addData(text,'Byte');q.make();
+  const n=q.getModuleCount(),d=window.devicePixelRatio||1,quiet=4;
+  const cell=Math.max(2,Math.floor(Math.min(maxCss,300)*d/(n+quiet*2)));
+  const cv=document.createElement('canvas');cv.width=cv.height=(n+quiet*2)*cell;
+  cv.style.width=cv.style.height=(cv.width/d)+'px';
+  cv.setAttribute('role','img');cv.setAttribute('aria-label','QR Code Pix');
+  const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect((k+quiet)*cell,(r+quiet)*cell,cell,cell);
+  return cv;
+}
+function makeQR(row,t,focus){
+  const inp=row.querySelector('[data-pix]'),box=row.querySelector('[data-box]'),k=row.dataset.k;
+  const to=S.people.find(p=>p.id===t.to);
+  const nk=RC.normalizeKey(inp.value);
+  if(!nk.ok){box.innerHTML='<div class="msg bad">Informe uma chave Pix válida de '+esc(to.name)+' para gerar o QR.</div>';inp.focus();return;}
+  let payload;
+  try{payload=RC.pixPayload({key:inp.value,name:to.name,city:S.city,amount:t.amount,desc:'Racha Conta'});}
+  catch(e){box.innerHTML='<div class="msg bad">'+esc(e.message)+'</div>';return;}
+  openQR[k]=1;
+  box.innerHTML='';
+  box.appendChild(drawQR(payload,Math.min(300,box.clientWidth||280)));
+  const p=document.createElement('p');p.className='hint';p.textContent='Peça para '+nm1(t.from)+' abrir o app do banco → Pix → Ler QR code. Confira o recebedor: '+to.name+'.';
+  box.appendChild(p);
+  const ta=document.createElement('textarea');ta.readOnly=true;ta.value=payload;ta.setAttribute('aria-label','Pix copia e cola');box.appendChild(ta);
+  const a=document.createElement('div');a.className='acts';
+  const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='COPIAR PIX COPIA E COLA';b.dataset.copy='1';
+  a.appendChild(b);box.appendChild(a);
+  if(focus)box.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+const nm1=id=>(S.people.find(p=>p.id===id)||{}).name||'';
+
+async function copy(text,btn){
+  try{await navigator.clipboard.writeText(text);}
+  catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(_){}t.remove();}
+  if(btn){const o=btn.textContent;btn.textContent='COPIADO!';setTimeout(()=>{btn.textContent=o;},1500);}
+}
+function summary(){const {r,tr}=calc();return RC.summaryText(S,r,tr,'Racha Conta');}
+
+/* ---------- eventos ---------- */
+$('fPessoa').addEventListener('submit',e=>{
+  e.preventDefault();addPerson($('nome').value);$('nome').value='';save();
+  renderPeople();renderItems();renderWeights();renderPaid();renderResult();$('nome').focus();
+});
+$('chips').addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  delPerson(b.dataset.del);save();renderAll();
+});
+document.querySelector('.tabs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-mode]');if(!b)return;
+  S.mode=b.dataset.mode;save();renderMode();renderResult();
+});
+function setTotal(v){S.total=v;if($('totalI').value!==v)$('totalI').value=v;if($('totalP').value!==v)$('totalP').value=v;save();renderResult();}
+$('totalI').addEventListener('input',e=>setTotal(e.target.value));
+$('totalP').addEventListener('input',e=>setTotal(e.target.value));
+$('extras').addEventListener('input',e=>{S.extras=e.target.value;save();renderResult();});
+$('tipb').addEventListener('click',e=>{
+  const b=e.target.closest('[data-tip]');if(!b)return;
+  S.tip=Number(b.dataset.tip);save();renderTip();renderResult();
+});
+$('tipC').addEventListener('input',e=>{
+  const v=e.target.value.replace(',','.');
+  if(v===''){return;}
+  S.tip=parseFloat(v)||0;save();
+  document.querySelectorAll('#tipb .btn').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.tip)===S.tip));
+  renderResult();
+});
+$('bItem').addEventListener('click',()=>{if(!S.people.length){$('nome').focus();return;}S.items.push(newItem());save();renderItems();const l=$('itens').querySelectorAll('.item');const last=l[l.length-1];if(last)last.querySelector('input').focus();});
+$('itens').addEventListener('input',e=>{
+  const row=e.target.closest('.item');if(!row)return;
+  const it=S.items[+row.dataset.i];const f=e.target.dataset.f;if(!it||!f)return;
+  it[f]=e.target.value;save();renderResult();
+});
+$('itens').addEventListener('click',e=>{
+  const row=e.target.closest('.item');if(!row)return;
+  const i=+row.dataset.i,it=S.items[i];
+  const rm=e.target.closest('[data-rm]'),w=e.target.closest('[data-w]'),all=e.target.closest('[data-all]');
+  if(rm){S.items.splice(i,1);save();renderItems();renderResult();return;}
+  if(w){const id=w.dataset.w;it.who=it.who.includes(id)?it.who.filter(x=>x!==id):it.who.concat(id);save();w.setAttribute('aria-pressed',it.who.includes(id));renderResult();return;}
+  if(all){it.who=S.people.map(p=>p.id);save();renderItems();renderResult();}
+});
+$('pesos').addEventListener('input',e=>{const id=e.target.dataset.wt;if(!id)return;S.weights[id]=e.target.value;save();renderResult();});
+$('pagos').addEventListener('input',e=>{const id=e.target.dataset.pg;if(!id)return;const p=S.people.find(x=>x.id===id);p.paid=e.target.value;save();renderResult();});
+$('tudo').addEventListener('change',e=>{
+  const id=e.target.value;if(!id)return;
+  const {r}=calc();S.people.forEach(p=>{p.paid=p.id===id?(r.total/100).toFixed(2).replace('.',','):'';});
+  save();renderPaid();renderResult();
+});
+$('res').addEventListener('input',e=>{
+  const id=e.target.dataset&&e.target.dataset.pix;
+  if(id){const p=S.people.find(x=>x.id===id);p.pix=e.target.value;save();hintFor(e.target.closest('.tr'));return;}
+  if(e.target.id==='city'){S.city=e.target.value;save();}
+});
+$('res').addEventListener('click',e=>{
+  const q=e.target.closest('[data-qr]');
+  if(q){const {tr}=calc();const t=tr[+q.dataset.qr];const row=q.closest('.tr');makeQR(row,t,true);q.textContent='ATUALIZAR QR';return;}
+  const c=e.target.closest('[data-copy]');
+  if(c){copy(c.closest('[data-box]').querySelector('textarea').value,c);return;}
+  if(e.target.id==='bCopy'){copy(summary(),e.target);return;}
+  if(e.target.id==='bLink'){copy(shareLink(),e.target);return;}
+  if(e.target.id==='bShare'){
+    const text=summary()+'\n'+shareLink();
+    if(navigator.share){navigator.share({title:'Racha Conta',text}).catch(()=>{});}
+    else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');}
+  }
+});
+$('bEx').addEventListener('click',()=>{
+  S=blank();['Ana','Bruno','Carla','Davi'].forEach(addPerson);
+  const ids=S.people.map(p=>p.id);
+  S.items=[{name:'Pizza grande',value:'72,00',who:ids.slice()},{name:'Cervejas',value:'48,00',who:[ids[0],ids[1],ids[3]]},{name:'Suco',value:'14,00',who:[ids[2]]},{name:'Sobremesa',value:'30,00',who:[ids[2],ids[3]]}];
+  S.people[0].paid=((72+48+14+30)*1.1).toFixed(2).replace('.',',');
+  S.mode='item';openQR={};save();renderAll();
+});
+$('bLimpa').addEventListener('click',()=>{
+  const keep=S.city;S=blank();S.city=keep;openQR={};save();history.replaceState(null,'',location.pathname);renderAll();
+});
+
+load();renderAll();
+})();
+</script>
+</body>
+</html>
