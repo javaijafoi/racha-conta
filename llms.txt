@@ -1,16 +1,16 @@
 # Racha Conta
 
-> Divisor de contas gratuito que roda no navegador: divide por igual, por item consumido ou por peso, soma gorjeta, mostra quem deve a quem e gera o QR Pix copia e cola de cada pagamento. Feito por Peter (@javaijafoi), São Paulo, Brasil.
+> Divisor de contas gratuito que roda no navegador: divide por igual, por item consumido ou proporcional, soma gorjeta, mostra quem deve a quem e gera o QR Pix copia e cola de cada pagamento. Feito por Peter (@javaijafoi), São Paulo, Brasil.
 
 Racha Conta ajuda a rachar a conta do restaurante, da viagem ou da casa. Não grava nada em servidor: dados e chaves Pix ficam só no aparelho. Não processa pagamentos; gera um Pix estático (BR Code com CRC16) para pagar no app do banco.
 
 ## Como usar
-- [Racha Conta](https://rachaconta.javaijafoi.dev/): adicione as pessoas, escolha o modo (igual, por item ou por peso), defina a gorjeta, informe quem pagou e gere o QR Pix de cada acerto.
+- [Racha Conta](https://rachaconta.javaijafoi.dev/): adicione as pessoas, escolha o modo (igual, por item ou proporcional), defina a gorjeta, informe quem pagou e gere o QR Pix de cada acerto.
 
 ## Modos
 - Igual: a conta dividida por todos.
 - Por item: cada item é dividido entre quem consumiu; a gorjeta incide sobre o consumo de cada um.
-- Por peso: partes proporcionais a pesos ou percentuais.
+- Proporcional: partes proporcionais ou percentuais.
 
 ## Links
 - [Código](https://github.com/javaijafoi/racha-conta): HTML, JavaScript puro, sem build.
