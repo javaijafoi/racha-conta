@@ -79,10 +79,10 @@
         if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
         else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); }
       }
-      e.stopPropagation();
+      if (ov.classList.contains('on')) e.stopPropagation();
     });
-    root.addEventListener('keyup', function (e) { e.stopPropagation(); });
-    root.addEventListener('keypress', function (e) { e.stopPropagation(); });
+    root.addEventListener('keyup', function (e) { if (ov.classList.contains('on')) e.stopPropagation(); });
+    root.addEventListener('keypress', function (e) { if (ov.classList.contains('on')) e.stopPropagation(); });
 
     go.addEventListener('click', function () {
       var text = ta.value.trim();
