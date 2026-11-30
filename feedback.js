@@ -70,7 +70,17 @@
     fab.addEventListener('click', open);
     $('.x').addEventListener('click', close);
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
-    root.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); e.stopPropagation(); });
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab' && ov.classList.contains('on')) {
+        var f = Array.prototype.slice.call(root.querySelectorAll('.box button:not([disabled]), .box textarea, .box input:not(.hp)'));
+        var i = f.indexOf(root.activeElement);
+        if (!f.length) return;
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); }
+      }
+      e.stopPropagation();
+    });
     root.addEventListener('keyup', function (e) { e.stopPropagation(); });
     root.addEventListener('keypress', function (e) { e.stopPropagation(); });
 
@@ -81,21 +91,26 @@
       var last = 0; try { last = +localStorage.getItem('pico.fb.t') || 0; } catch (e) {}
       if (Date.now() - last < 20000) { msg.textContent = 'Aguarde alguns segundos.'; return; }
       go.disabled = true; msg.textContent = 'Enviando...';
+      var ac = window.AbortController ? new AbortController() : null;
+      var tm = setTimeout(function () { if (ac) ac.abort(); }, 12000);
       fetch(URL_, {
         method: 'POST',
+        signal: ac ? ac.signal : undefined,
         headers: { apikey: KEY, 'Content-Type': 'application/json', 'Content-Profile': 'feedback', Prefer: 'return=minimal' },
         body: JSON.stringify({
           app: APP, kind: kind, message: text.slice(0, 2000),
           contact: ct.value.trim().slice(0, 200) || null,
-          page: (location.pathname + location.search).slice(0, 300),
+          page: location.pathname.slice(0, 300),
           ua: (navigator.userAgent || '').slice(0, 300)
         })
       }).then(function (r) {
+        clearTimeout(tm);
         if (!r.ok) throw new Error(r.status);
         try { localStorage.setItem('pico.fb.t', String(Date.now())); } catch (e) {}
         ta.value = ''; msg.textContent = 'Valeu! Recebi.';
         setTimeout(function () { close(); msg.textContent = ''; }, 1400);
       }).catch(function () {
+        clearTimeout(tm);
         msg.textContent = 'Não deu para enviar. Tente de novo mais tarde.';
       }).then(function () { go.disabled = false; });
     });
