@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "racha-conta-gray.vercel.app"
+        }
+      ],
+      "destination": "https://rachaconta.javaijafoi.dev/$1",
+      "statusCode": 301
+    }
+  ]
+}
