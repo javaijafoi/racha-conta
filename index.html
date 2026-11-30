@@ -228,7 +228,7 @@ function load(){
   try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.people)S=Object.assign(blank(),o);}catch(e){}
 }
 function shareLink(){
-  const c=JSON.parse(JSON.stringify(S));c.people.forEach(p=>{delete p.pix;});
+  const c=JSON.parse(JSON.stringify(S));c.people.forEach(p=>{delete p.pix;});if(c.q){c.q.key='';c.q.name='';}
   const b=btoa(unescape(encodeURIComponent(JSON.stringify(c)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   return location.origin+location.pathname+'#d='+b;
 }
